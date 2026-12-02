@@ -3,7 +3,7 @@ on:
   push:
     branches: [novelscore-pure-v3.1-fix]
     paths:
-      - "novelscore-pure/parts/part04.b64"
+      - "novelscore-pure/parts/part07.b64"
   workflow_dispatch:
 permissions:
   contents: write
