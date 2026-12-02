@@ -1,0 +1,34 @@
+name: Build full v8.9.21 integrated director pack
+on:
+  push:
+    branches: [novelscore-story-review-v8.9.21]
+    paths:
+      - "full-source/*.zip"
+      - "v8.9.21-overlay/**"
+      - "tools/integrate_full_package.py"
+      - ".github/workflows/package-full-v8.9.21.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Integrate into the complete source package
+        run: python tools/integrate_full_package.py
+      - name: Compile and run scorer unit tests
+        run: |
+          python -m py_compile build/full-package/*/tools/novel_score_story.py
+          python -m unittest discover -s v8.9.21-overlay/tools -p 'test_novel_score_story.py' -v
+      - name: Package complete director pack
+        run: |
+          cd build
+          zip -qr ../导演包v8.9.21-NovelScore剧情评分集成版.zip full-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 导演包v8.9.21-NovelScore剧情评分集成版
+          path: 导演包v8.9.21-NovelScore剧情评分集成版.zip
+          if-no-files-found: error
+          retention-days: 30
