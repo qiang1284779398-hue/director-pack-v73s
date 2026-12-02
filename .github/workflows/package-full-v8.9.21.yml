@@ -3,7 +3,7 @@ on:
   push:
     branches: [novelscore-story-review-v8.9.21]
     paths:
-      - "full-source/**"
+      - "full-source/*.zip"
       - "v8.9.21-overlay/**"
       - "tools/integrate_full_package.py"
       - ".github/workflows/package-full-v8.9.21.yml"
