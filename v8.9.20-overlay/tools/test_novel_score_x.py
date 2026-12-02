@@ -32,6 +32,10 @@ def make_committed_project(td):
 
 
 def run():
+    empty = novel_score_x._event_diagnostics([], "")
+    assert novel_score_x._score(empty)["score"] is None
+    assert empty["not_applicable"]
+    print('PASS｜零状态事件章标记不适用，不误给满分')
     with tempfile.TemporaryDirectory() as td:
         root=make_committed_project(td)
         report=novel_score_x.build_report(root)
@@ -47,9 +51,18 @@ def run():
         novel_score_x.build_report(root)
         after=ledger.load_and_replay(root)['root']
         assert before==after, 'scoring must not mutate ULF'
+        published=root/'chapters'/'vol01'/'ch0001.md'
+        published.write_text(published.read_text(encoding='utf-8') + '静默改动。\n',encoding='utf-8')
+        try:
+            novel_score_x.build_report(root)
+        except ledger.LedgerError:
+            pass
+        else:
+            raise AssertionError('tampered ULF-bound chapter must block scoring')
     print('PASS｜NovelScore X读取真实ULF提交链并生成结构证据报告')
     print('PASS｜精确锚句、因果说明、状态变化和事件类型可复核')
     print('PASS｜评分前后ULF全局指纹不变（只读）')
+    print('PASS｜已提交正文哈希被改动时，原ULF重放先行阻断评分')
     print('PASS｜报告明确列出不可由账本证明的文学质量维度')
 
 
