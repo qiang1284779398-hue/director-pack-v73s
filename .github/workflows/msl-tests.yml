@@ -1,0 +1,23 @@
+name: Machine Signal Layer tests
+
+on:
+  push:
+    branches:
+      - machine-signal-layer-spec-v1
+    paths:
+      - "machine_signal_layer/**"
+      - ".github/workflows/msl-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated experiment branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run deterministic measurement tests
+        run: python -m unittest discover -s machine_signal_layer/tests -v
