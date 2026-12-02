@@ -1,0 +1,12 @@
+# Apply these two edits to tools/selftest.py in the v8.9.19 package.
+#
+# 1) In REQUIRED, add:
+#    'tools/novel_score_x.py','tools/test_novel_score_x.py',
+#
+# 2) In the test-suite tuple passed to subprocess, add:
+#    'test_novel_score_x.py',
+#
+# 3) Add "NovelScore X只读接入" to the final success summary.
+#
+# The delivered v8.9.20 full package already has these edits applied and its
+# SHA256SUMS.txt regenerated. This patch is only for cherry-picking the overlay.
