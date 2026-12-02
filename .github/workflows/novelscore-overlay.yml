@@ -1,0 +1,16 @@
+name: NovelScore X overlay syntax
+on:
+  push:
+    branches: [novelscore-x-v8.9.20]
+  pull_request:
+    branches: [main]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile overlay Python files
+        run: python -m py_compile v8.9.20-overlay/tools/novel_score_x.py v8.9.20-overlay/tools/test_novel_score_x.py v8.9.20-overlay/tools/novelctl.py
