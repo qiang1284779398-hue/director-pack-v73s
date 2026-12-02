@@ -1,0 +1,20 @@
+name: Package v8.9.21 overlay
+on:
+  push:
+    branches: [novelscore-story-review-v8.9.21]
+    paths:
+      - "v8.9.21-overlay/**"
+      - ".github/workflows/package-v8.9.21.yml"
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create overlay ZIP
+        run: zip -r v8.9.21-NovelScore剧情评分器覆盖包.zip v8.9.21-overlay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v8.9.21-NovelScore剧情评分器覆盖包
+          path: v8.9.21-NovelScore剧情评分器覆盖包.zip
+          if-no-files-found: error
+          retention-days: 30
