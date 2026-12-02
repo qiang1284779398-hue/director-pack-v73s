@@ -1,0 +1,22 @@
+name: NovelScore Story Review Overlay
+on:
+  push:
+    branches: [novelscore-story-review-v8.9.21]
+  pull_request:
+    branches: [main]
+    paths:
+      - "v8.9.21-overlay/**"
+      - ".github/workflows/novelscore-story-overlay.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python
+        run: python -m py_compile v8.9.21-overlay/tools/novel_score_story.py v8.9.21-overlay/tools/novelctl.py v8.9.21-overlay/tools/test_novel_score_story.py
+      - name: Run validator tests
+        working-directory: v8.9.21-overlay/tools
+        run: python test_novel_score_story.py
