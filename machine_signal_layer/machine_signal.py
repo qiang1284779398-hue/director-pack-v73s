@@ -20,7 +20,9 @@ from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 VERSION = "1.0.0"
 CHAPTER_HEADING = re.compile(
-    r"^\s*(?:第[零〇一二三四五六七八九十百千万两0-9]+章[^\n]*|Chapter\s+\d+[^\n]*)\s*$",
+    # Require a heading-like standalone line. Sentence-ending punctuation
+    # prevents prose such as “第二章正文。” from being split as a chapter.
+    r"^\s*(?:第[零〇一二三四五六七八九十百千万两0-9]+章[^\n。！？!?；;…]*|Chapter\s+\d+[^\n.!?;…]*)\s*$",
     re.IGNORECASE,
 )
 QUOTE_SPAN = re.compile(r"“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』|\"[^\"\n]*\"")
